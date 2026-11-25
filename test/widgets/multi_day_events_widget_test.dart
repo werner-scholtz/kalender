@@ -51,18 +51,16 @@ void main() {
             overlayBuilders: null,
           );
       await tester.pumpWidget(
-        MaterialApp(
-          home: Material(
-            child: TestProvider(
-              kalenderController: kalenderController,
-              eventsController: first,
-              tileComponents: TileComponents.defaultComponents(),
-              child: _LayoutTwice(
-                child: LayoutBuilder(
-                  builder: (context, constraints) => constraints.maxWidth == 400
-                      ? eventsWidget(first, days(2, 9))
-                      : eventsWidget(eventsController, floatingRange),
-                ),
+        wrapWithMaterialApp(
+          TestProvider(
+            kalenderController: kalenderController,
+            eventsController: first,
+            tileComponents: TileComponents.defaultComponents(),
+            child: _LayoutTwice(
+              child: LayoutBuilder(
+                builder: (context, constraints) => constraints.maxWidth == 400
+                    ? eventsWidget(first, days(2, 9))
+                    : eventsWidget(eventsController, floatingRange),
               ),
             ),
           ),
