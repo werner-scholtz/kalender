@@ -30,8 +30,11 @@ class _ExpandablePageViewState extends State<ExpandablePageView> {
   /// The measured heights of the items in the page view, null for an item not measured yet.
   late List<double?> _heights;
 
-  /// The height of the item measured last, null until one has been measured.
-  double? _lastMeasuredHeight;
+  /// Whether any item has been measured.
+  bool _measured = false;
+
+  /// The height of the tallest measured visible page at the last build that had one, null before then.
+  double? _shownHeight;
 
   /// Whether the next height change applies without the animation.
   bool _skipAnimation = false;
@@ -51,17 +54,18 @@ class _ExpandablePageViewState extends State<ExpandablePageView> {
   /// The index of the last page within the viewport, equal to [_firstVisiblePage] when one page fills it.
   int _lastVisiblePage = 0;
 
-  /// The height of the tallest measured page within the viewport.
+  /// The height of the tallest measured page within the viewport, stored in [_shownHeight].
   ///
-  /// Falls back to [_lastMeasuredHeight] when no visible page has been measured, and to [_defaultItemHeight] before any
+  /// Falls back to [_shownHeight] when no visible page has been measured, and to [_defaultItemHeight] before any
   /// page has been measured.
-  double get _visibleHeight {
-    final fallback = _lastMeasuredHeight ?? _defaultItemHeight;
+  double _visibleHeight() {
+    final fallback = _shownHeight ?? _defaultItemHeight;
     if (_heights.isEmpty) return fallback;
     final lo = _firstVisiblePage.clamp(0, _heights.length - 1);
     final hi = _lastVisiblePage.clamp(0, _heights.length - 1);
     final measured = _heights.getRange(lo, hi + 1).nonNulls;
-    return measured.isEmpty ? fallback : measured.reduce(math.max);
+    if (measured.isEmpty) return fallback;
+    return _shownHeight = measured.reduce(math.max);
   }
 
   /// Computes the inclusive range of page indices currently in the viewport.
@@ -117,15 +121,13 @@ class _ExpandablePageViewState extends State<ExpandablePageView> {
   Widget build(BuildContext context) {
     final duration = _skipAnimation ? Duration.zero : const Duration(milliseconds: 100);
     _skipAnimation = false;
+    final height = _visibleHeight();
     return TweenAnimationBuilder<double>(
       curve: Curves.easeInOutCubic,
-      tween: Tween<double>(begin: _visibleHeight, end: _visibleHeight),
+      tween: Tween<double>(begin: height, end: height),
       duration: duration,
-      builder: (context, value, child) => _FirstLayoutHeight(
-        height: value,
-        layoutHeight: _lastMeasuredHeight == null ? _visibleLayoutHeight : null,
-        child: child,
-      ),
+      builder: (context, value, child) =>
+          _FirstLayoutHeight(height: value, layoutHeight: _measured ? null : _visibleLayoutHeight, child: child),
       child: LinkedPageView.builder(
         key: ObjectKey(widget.controller),
         padEnds: false,
@@ -144,11 +146,11 @@ class _ExpandablePageViewState extends State<ExpandablePageView> {
       alignment: Alignment.topCenter,
       child: _SizeReporter(
         onLayout: (size) {
-          if (_lastMeasuredHeight == null) _layoutHeights[index] = size.height;
+          if (!_measured) _layoutHeights[index] = size.height;
         },
         onSizeChanged: (size) {
-          final first = _lastMeasuredHeight == null;
-          _lastMeasuredHeight = size.height;
+          final first = !_measured;
+          _measured = true;
           _layoutHeights.clear();
           // Rebuild only when the height changed.
           if (_heights[index] == size.height) return;
