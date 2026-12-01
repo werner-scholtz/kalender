@@ -5,7 +5,7 @@ See [MIGRATION.md](MIGRATION.md#v034x--v0350) for what to change.
 ### Breaking Changes
 
 - kalender requires Flutter 3.47 and Dart 3.13, and is built on [`material_ui`](https://pub.dev/packages/material_ui) in place of `package:flutter/material.dart`.
-- kalender requires `intl` 0.20.3 or later within 0.20.x, the versions `material_ui` resolves with.
+- kalender requires `intl` 0.20.3 or later within 0.20.x, the range `flutter_localizations` requires in Flutter 3.47.
 - `KalenderThemeData` is a `material_ui` `ThemeExtension`, and the calendar reads the `material_ui` `Theme`.
 - `MultiDayOverlayStyle.cardTheme` takes a `material_ui` `CardThemeData`, and `MultiDayOverlayStyle.closeButtonStyle` a `material_ui` `ButtonStyle`.
 - The extensions in `package:kalender/material.dart` convert the `material_ui` `DateTimeRange` and `TimeOfDay`.
@@ -23,7 +23,6 @@ See [MIGRATION.md](MIGRATION.md#v034x--v0350) for what to change.
 - `doc/for-agents.md` lists what an AI coding agent should check before writing code with kalender.
 - The README quick start stores moved events with `onEventChanged`, and the callbacks guide and doc comments say the calendar does not store a change.
 - `doc/timezones-and-locales.md` covers reading an event's time and converting Material types, and `doc/events.md` covers recurring events.
-- `MIGRATION.md` covers the `intl` constraint and the `package:kalender/material.dart` converters, and the guides name the `material_ui` types and `switchAnimation`.
 
 ## 0.34.1
 

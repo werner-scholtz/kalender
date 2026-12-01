@@ -137,8 +137,9 @@ ThemeData(
 ### Kalender requires `intl` 0.20.3 or later within 0.20.x
 
 Kalender 0.34.0 accepted `intl` from 0.19.0 up to 0.23.0. It now accepts
-`^0.20.3`, the versions `material_ui` resolves with. An app that depends on
-another `intl` version gets a version solving error from `flutter pub get`.
+`^0.20.3`, the range `flutter_localizations` requires in Flutter 3.47. An app
+whose `intl` constraint allows no version in that range, such as `^0.19.0`, gets
+a version solving error from `flutter pub get`.
 
 ```yaml
 # Before

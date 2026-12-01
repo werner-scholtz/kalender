@@ -57,7 +57,7 @@ Displays one or more days with time on the vertical axis.
 | `MultiDayViewConfiguration.week()`                       | A week, 7 days by default                      |
 | `MultiDayViewConfiguration.workWeek()`                   | Monday to Friday, 5 days by default            |
 | `MultiDayViewConfiguration.custom(numberOfDays: n)`      | Custom number of days                          |
-| `MultiDayViewConfiguration.freeScroll(numberOfDays: n)`  | Scrolls freely across days, without page snaps |
+| `MultiDayViewConfiguration.freeScroll(numberOfDays: n)`  | Scrolls across days a day at a time            |
 
 These views also control which hours exist, where the day opens vertically, and how tall an hour is:
 
