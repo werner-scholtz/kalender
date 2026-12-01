@@ -194,7 +194,7 @@ KalenderCallbacks(
   // empty schedule day).
   onTapped: (date) {},
   onTappedWithDetail: (detail) {
-    // detail.dateTime or detail.dateTimeRange, plus renderBox & localOffset.
+    // detail.date or detail.dateTimeRange, plus renderBox & localOffset.
   },
 
   // Called when the user secondary taps (right-clicks) an empty area.

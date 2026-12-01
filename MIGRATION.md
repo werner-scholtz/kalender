@@ -84,6 +84,12 @@ kalender 0.34.x.
 take the `material_ui` `CardThemeData` and `ButtonStyle`, so passing Flutter's
 `CardThemeData` or `ButtonStyle` is a compile error as well.
 
+The extensions in `package:kalender/material.dart`, such as `toTimeOfDay()` and
+`toKalenderTime()`, convert the `material_ui` `DateTimeRange` and `TimeOfDay`.
+Code that passes their results to a `package:flutter/material.dart` API, or
+calls them on a value from one, is a compile error until its imports are
+rewritten as below.
+
 Migrate the app to `material_ui` with Flutter's fix, after adding the package:
 
 ```bash
@@ -127,6 +133,23 @@ A `MaterialUiCompatibilityBridge` added for kalender can be removed.
 ThemeData(
   extensions: const [KalenderThemeData(timeIndicatorStyle: TimeIndicatorStyle(lineColor: Color(0xFFE91E63)))],
 );
+```
+
+### Kalender requires `intl` 0.20.3 or later within 0.20.x
+
+Kalender 0.34.0 accepted `intl` from 0.19.0 up to, but not including, 0.23.0.
+It now accepts `^0.20.3`, the range `flutter_localizations` requires in Flutter 3.47. An app
+whose `intl` constraint allows no version in that range, such as `^0.19.0`, gets
+a version solving error from `flutter pub get`.
+
+```yaml
+# Before
+dependencies:
+  intl: ^0.19.0
+
+# After
+dependencies:
+  intl: ^0.20.3
 ```
 
 ## v0.33.x → v0.34.0

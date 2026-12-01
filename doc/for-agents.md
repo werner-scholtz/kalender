@@ -35,7 +35,7 @@ There is no `data` field. Subclass `KalenderEvent` and override `copyWithData`, 
 
 ## Where each option goes
 
-- `KalenderView`: `callbacks`, `interaction`, `components`, `locale` and `views`.
+- `KalenderView`: `callbacks`, `interaction`, `components`, `locale`, `switchAnimation` and `views`.
 - The header and body widgets inside `views`: `tileComponents`, the per-view `configuration`, and a `callbacks` or `interaction` that overrides the view's. `MonthHeader` takes only `callbacks`. `snapping` goes on `MultiDayBody`.
 - The schedule body takes `ScheduleTileComponents`, not `TileComponents`.
 

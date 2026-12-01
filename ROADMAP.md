@@ -87,7 +87,9 @@ If Flutter promotes a canonical range type ([#97496](https://github.com/flutter/
 
 ### The next breaking window
 
-A breaking change with no release attached waits for the next release that already breaks. None is queued.
+A breaking change with no release attached waits for the next release that already breaks.
+
+- **Remove `firstDayOfWeek` from `MultiDayViewConfiguration.singleDay` and `.custom`.** Both accept it and neither uses it. Only `week` pages by it.
 
 ### Theming, still open
 
@@ -106,7 +108,7 @@ What is missing:
 - **Screen readers.** A tile reads only the text it shows. Its day and time come from where it sits, and nothing puts them into words. A day number reads as a disabled button with only the day of the month, and the overflow button reads "+" and a number. A page change is not announced.
 - **Editing without dragging.** Moving, resizing and creating an event are drag gestures with no other way to do them. [WCAG 2.2](https://www.w3.org/TR/WCAG22/#dragging-movements) requires one at level AA.
 - **Keyboard.** Days and events cannot take focus, and the calendar handles no keys. Moving between days and events, opening an event and changing the page need a pointer.
-- **Display settings.** The reduced motion setting is not read. Text size, contrast and target sizes have not been checked, apart from the timeline, which follows the text size.
+- **Display settings.** The reduced motion setting is read only by `KalenderView.switchAnimation`, which then switches without animating. Page changes and scrolling to a date still animate. Text size, contrast and target sizes have not been checked, apart from the timeline, which follows the text size.
 
 ### Features
 
