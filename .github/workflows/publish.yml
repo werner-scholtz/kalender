@@ -27,7 +27,8 @@ jobs:
           tag="${GITHUB_REF_NAME#v}"
           release_branch="release/$(echo "$tag" | cut -d. -f1,2).x"
           for branch in main "$release_branch"; do
-            git fetch --no-tags --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch" 2>/dev/null || continue
+            if [ "$branch" != main ] && ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then continue; fi
+            git fetch --no-tags --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch"
             git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch" && exit 0
           done
           echo "::error::$GITHUB_REF_NAME does not point at a commit on main or $release_branch"
@@ -66,7 +67,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # The full timezone matrix already ran on main, this is a smoke check that
+      # The full timezone matrix already ran on the pull request into main or the
+      # release branch, this is a smoke check that
       # the tagged commit is the one that passed.
       - name: Analyze
         run: flutter analyze

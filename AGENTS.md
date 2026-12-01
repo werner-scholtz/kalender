@@ -186,7 +186,7 @@ git tag -s v<version> -m v<version> && git push origin v<version>
 
 Once the release is on pub.dev, `site.yml` rebuilds the live demo from it, see [Site and benchmarks](#site-and-benchmarks).
 
-A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an older release goes on `release/<major>.<minor>.x`, made from its tag with `git branch release/<major>.<minor>.x v<major>.<minor>.0` and pushed. Its fixes are cherry-picked from main, and the release pull request bumps the version, adds the changelog heading and targets the release branch. Tag the merge commit on that branch.
+A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an older release goes on `release/<major>.<minor>.x`, made from its tag with `git branch release/<major>.<minor>.x v<major>.<minor>.0` and pushed. Its fixes land on main first, with their changelog entries under the patch's `## <version>` heading, and are cherry-picked onto a branch from it. A release branch made from a tag older than 0.35.0 also needs the `publish.yml` change that accepts a tag on it. The release pull request bumps the version, adds the changelog heading and targets the release branch. Tag the merge commit on that branch.
 
 `.pubignore` keeps `AGENTS.md`, `ROADMAP.md`, the tests, examples and tools out of the archive. `flutter pub publish --dry-run` lists what ships.
 
@@ -194,7 +194,7 @@ A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an 
 
 `site.yml` publishes the [live demo](https://werner-scholtz.github.io/kalender/) and the [benchmarks dashboard](https://werner-scholtz.github.io/kalender/dev/bench/) to GitHub Pages. There is no `gh-pages` branch. It runs after a release is published, after a benchmark run on main, after a usage run, when `benchmark/dashboard/` or `site.yml` changes on main, and by hand.
 
-- The demo is built from a release once `publish.yml` has published it. A dev release keeps the current demo.
+- The demo is built from a release once `publish.yml` has published it. A dev release keeps the current demo, and a patch for an older minor version rebuilds the newest release.
 - To publish the demo from another ref, run the Site workflow from main with `demo_ref` set, for example to `main`. The next release replaces it.
 - Every other run reuses the last demo build from the Actions cache. It builds the latest release instead when the cache has expired or was made before that release.
 - The dashboard is `benchmark/dashboard/index.html`, published from main. The release dates for its usage charts are read from pub.dev when the site is built.
