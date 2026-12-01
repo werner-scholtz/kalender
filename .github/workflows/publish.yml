@@ -14,18 +14,25 @@ jobs:
       id-token: write
     runs-on: ubuntu-latest
     steps:
-      # Full history so the tag can be checked against main.
+      # Full history so the tag can be checked against main and the release branch.
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       # A published version is permanent, so refuse to publish a tag that never
-      # reached main.
-      - name: Check the tag is on main
+      # reached main or the release branch for its minor version, such as
+      # release/0.34.x for v0.34.1.
+      - name: Check the tag is on main or its release branch
         run: |
-          git fetch --no-tags --quiet origin main
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
-            || { echo "::error::$GITHUB_REF_NAME does not point at a commit on main"; exit 1; }
+          tag="${GITHUB_REF_NAME#v}"
+          release_branch="release/$(echo "$tag" | cut -d. -f1,2).x"
+          for branch in main "$release_branch"; do
+            if [ "$branch" != main ] && ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then continue; fi
+            git fetch --no-tags --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+            git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch" && exit 0
+          done
+          echo "::error::$GITHUB_REF_NAME does not point at a commit on main or $release_branch"
+          exit 1
 
       # The version lives in pubspec.yaml but the tag is what triggers this, so
       # they are easy to get out of step.
@@ -60,7 +67,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # The full timezone matrix already ran on main, this is a smoke check that
+      # The full timezone matrix already ran on the pull request into main or the
+      # release branch, this is a smoke check that
       # the tagged commit is the one that passed.
       - name: Analyze
         run: flutter analyze
