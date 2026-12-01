@@ -47,7 +47,7 @@ flutter pub add kalender
 flutter pub add material_ui
 ```
 
-kalender needs Flutter 3.47 and is built on [`material_ui`](https://pub.dev/packages/material_ui). Import `package:material_ui/material_ui.dart` in your app in place of `package:flutter/material.dart`, or the calendar does not pick up your theme. The [migration guide](MIGRATION.md#v034x--v0350) shows how.
+kalender is built on [`material_ui`](https://pub.dev/packages/material_ui). Import `package:material_ui/material_ui.dart` in your app in place of `package:flutter/material.dart`. The calendar does not work in an app that still uses `package:flutter/material.dart`. The [migration guide](MIGRATION.md#v034x--v0350) shows how.
 
 If you plan to use [location/timezones](doc/timezones-and-locales.md#location) support, also add:
 

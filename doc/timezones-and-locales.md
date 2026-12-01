@@ -84,8 +84,9 @@ on `MonthHeaderComponents`, `leadingDateStringBuilder` on `ScheduleComponents`, 
 Where the app installs the `material_ui` `MaterialLocalizations`, as a
 `material_ui` `MaterialApp` does for its supported locales, the timeline uses
 them and follows the app's locale rather than `KalenderView.locale`. Otherwise it
-follows the calendar's `locale`. Both follow the device's 12-hour or 24-hour
-setting. Fix the format with `timelineStringBuilder`:
+follows the calendar's `locale`. Both use the 24-hour format when the device asks
+for it, and the locale's own format otherwise. Fix the format with
+`timelineStringBuilder`:
 
 <!-- snippet: expression -->
 ```dart
