@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1796127386011,
+  "lastUpdate": 1796130284170,
   "repoUrl": "https://github.com/werner-scholtz/kalender",
   "entries": {
     "Kalender Micro-benchmarks": [
@@ -15240,6 +15240,92 @@
         ],
         "flutter": "3.47.9",
         "cpu": "AMD EPYC 9V74 80-Core Processor"
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "121276491+werner-scholtz@users.noreply.github.com",
+            "name": "Werner",
+            "username": "werner-scholtz"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "980616aafdb397634989a7ad5f933a4ed02e18cd",
+          "message": "Merge pull request #676 from werner-scholtz/fix/expandable-page-view-height\n\nfix: keep the multi-day body in place when a header page is first shown",
+          "timestamp": "2026-12-01T14:44:31+02:00",
+          "tree_id": "6d3f50dbb30fa53b0428d34f03be4501ca646a18",
+          "url": "https://github.com/werner-scholtz/kalender/commit/980616aafdb397634989a7ad5f933a4ed02e18cd"
+        },
+        "date": 1796130283316,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Date expansion · 7 days (x200)",
+            "value": 101.75378121702427,
+            "unit": "us"
+          },
+          {
+            "name": "Date expansion · 30 days (x200)",
+            "value": 413.6889297385621,
+            "unit": "us"
+          },
+          {
+            "name": "Date expansion · 90 days (x200)",
+            "value": 1203.4145,
+            "unit": "us"
+          },
+          {
+            "name": "Date expansion · 365 days (x200)",
+            "value": 4787.532584269663,
+            "unit": "us"
+          },
+          {
+            "name": "Multi-day layout · 100 events over 30 days",
+            "value": 93.56093434224749,
+            "unit": "us"
+          },
+          {
+            "name": "Multi-day layout · 300 events over 30 days",
+            "value": 305.6570254224387,
+            "unit": "us"
+          },
+          {
+            "name": "Multi-day layout · 50 events/day over 7 days",
+            "value": 282.53976073187897,
+            "unit": "us"
+          },
+          {
+            "name": "Multi-day layout · 50 events/day over 35 days",
+            "value": 1442.1065,
+            "unit": "us"
+          },
+          {
+            "name": "Side-by-side columns · 60 events",
+            "value": 6.544837910324179,
+            "unit": "us"
+          },
+          {
+            "name": "Event query · 1 day",
+            "value": 1.2703825,
+            "unit": "us"
+          },
+          {
+            "name": "Event query · 7 days",
+            "value": 9.357502838115776,
+            "unit": "us"
+          },
+          {
+            "name": "Event query · 30 days",
+            "value": 40.20326,
+            "unit": "us"
+          }
+        ],
+        "flutter": "3.47.9",
+        "cpu": "AMD EPYC 9V45 96-Core Processor"
       }
     ],
     "Kalender Frame Profiling": [
@@ -51452,6 +51538,200 @@
         ],
         "flutter": "3.47.9",
         "cpu": "AMD EPYC 9V74 80-Core Processor"
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "121276491+werner-scholtz@users.noreply.github.com",
+            "name": "Werner",
+            "username": "werner-scholtz"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "980616aafdb397634989a7ad5f933a4ed02e18cd",
+          "message": "Merge pull request #676 from werner-scholtz/fix/expandable-page-view-height\n\nfix: keep the multi-day body in place when a header page is first shown",
+          "timestamp": "2026-12-01T14:44:31+02:00",
+          "tree_id": "6d3f50dbb30fa53b0428d34f03be4501ca646a18",
+          "url": "https://github.com/werner-scholtz/kalender/commit/980616aafdb397634989a7ad5f933a4ed02e18cd"
+        },
+        "date": 1796130284163,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Week · loading · 10 events/day",
+            "value": 1.39435,
+            "range": "± 0.26",
+            "unit": "ms",
+            "extra": "p90_build=3.14ms p99_build=5.17ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Week · navigation · 10 events/day",
+            "value": 6.04252380952381,
+            "range": "± 0.91",
+            "unit": "ms",
+            "extra": "p90_build=14.38ms p99_build=22.46ms missed_build=2 (runs=5)"
+          },
+          {
+            "name": "Week · scrolling · 10 events/day",
+            "value": 1.2772380952380953,
+            "range": "± 0.13",
+            "unit": "ms",
+            "extra": "p90_build=1.76ms p99_build=1.88ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Week · rescheduling · 10 events/day",
+            "value": 0.7469699999999996,
+            "range": "± 0.12",
+            "unit": "ms",
+            "extra": "p90_build=1.32ms p99_build=2.50ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Week · resizing · 10 events/day",
+            "value": 0.7615,
+            "range": "± 0.03",
+            "unit": "ms",
+            "extra": "p90_build=1.46ms p99_build=2.23ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Month · loading · 10 events/day",
+            "value": 5.0752999999999995,
+            "range": "± 1.09",
+            "unit": "ms",
+            "extra": "p90_build=12.17ms p99_build=18.20ms missed_build=1 (runs=5)"
+          },
+          {
+            "name": "Month · navigation · 10 events/day",
+            "value": 6.843583333333331,
+            "range": "± 0.96",
+            "unit": "ms",
+            "extra": "p90_build=20.95ms p99_build=22.50ms missed_build=2 (runs=5)"
+          },
+          {
+            "name": "Month · rescheduling · 10 events/day",
+            "value": 1.3525445544554453,
+            "range": "± 0.19",
+            "unit": "ms",
+            "extra": "p90_build=2.59ms p99_build=5.23ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Month · resizing · 10 events/day",
+            "value": 0.8648750000000001,
+            "range": "± 0.07",
+            "unit": "ms",
+            "extra": "p90_build=2.56ms p99_build=4.12ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Schedule · loading · 10 events/day",
+            "value": 5.085333333333334,
+            "range": "± 0.21",
+            "unit": "ms",
+            "extra": "p90_build=15.97ms p99_build=24.35ms missed_build=3 (runs=5)"
+          },
+          {
+            "name": "Schedule · navigation · 10 events/day",
+            "value": 14.712346153846157,
+            "range": "± 4.11",
+            "unit": "ms",
+            "extra": "p90_build=23.84ms p99_build=26.04ms missed_build=13 (runs=5)"
+          },
+          {
+            "name": "Schedule · rescheduling · 10 events/day",
+            "value": 1.2498076923076922,
+            "range": "± 0.26",
+            "unit": "ms",
+            "extra": "p90_build=4.49ms p99_build=9.72ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Week · loading · 50 events/day",
+            "value": 5.954409999999999,
+            "range": "± 1.31",
+            "unit": "ms",
+            "extra": "p90_build=17.88ms p99_build=31.43ms missed_build=13 (runs=5)"
+          },
+          {
+            "name": "Week · navigation · 50 events/day",
+            "value": 24.033714285714286,
+            "range": "± 4.18",
+            "unit": "ms",
+            "extra": "p90_build=57.48ms p99_build=94.84ms missed_build=11 (runs=5)"
+          },
+          {
+            "name": "Week · scrolling · 50 events/day",
+            "value": 1.1604761904761904,
+            "range": "± 0.41",
+            "unit": "ms",
+            "extra": "p90_build=1.50ms p99_build=1.77ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Week · rescheduling · 50 events/day",
+            "value": 1.3102903225806453,
+            "range": "± 0.27",
+            "unit": "ms",
+            "extra": "p90_build=2.21ms p99_build=7.09ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Week · resizing · 50 events/day",
+            "value": 1.3235000000000001,
+            "range": "± 1.54",
+            "unit": "ms",
+            "extra": "p90_build=2.01ms p99_build=7.13ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Month · loading · 50 events/day",
+            "value": 5.260569999999999,
+            "range": "± 0.85",
+            "unit": "ms",
+            "extra": "p90_build=11.94ms p99_build=18.48ms missed_build=3 (runs=5)"
+          },
+          {
+            "name": "Month · navigation · 50 events/day",
+            "value": 8.55775,
+            "range": "± 1.53",
+            "unit": "ms",
+            "extra": "p90_build=32.75ms p99_build=36.76ms missed_build=2 (runs=5)"
+          },
+          {
+            "name": "Month · rescheduling · 50 events/day",
+            "value": 1.6895900000000004,
+            "range": "± 0.18",
+            "unit": "ms",
+            "extra": "p90_build=3.60ms p99_build=7.75ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Month · resizing · 50 events/day",
+            "value": 1.1881428571428574,
+            "range": "± 0.21",
+            "unit": "ms",
+            "extra": "p90_build=4.06ms p99_build=4.77ms missed_build=0 (runs=5)"
+          },
+          {
+            "name": "Schedule · loading · 50 events/day",
+            "value": 3.9766111111111107,
+            "range": "± 0.59",
+            "unit": "ms",
+            "extra": "p90_build=11.97ms p99_build=25.80ms missed_build=5 (runs=5)"
+          },
+          {
+            "name": "Schedule · navigation · 50 events/day",
+            "value": 16.98603846153846,
+            "range": "± 1.59",
+            "unit": "ms",
+            "extra": "p90_build=27.90ms p99_build=41.74ms missed_build=15 (runs=5)"
+          },
+          {
+            "name": "Schedule · rescheduling · 50 events/day",
+            "value": 2.3559047619047626,
+            "range": "± 0.23",
+            "unit": "ms",
+            "extra": "p90_build=9.83ms p99_build=21.89ms missed_build=4 (runs=5)"
+          }
+        ],
+        "flutter": "3.47.9",
+        "cpu": "AMD EPYC 9V45 96-Core Processor"
       }
     ]
   }
