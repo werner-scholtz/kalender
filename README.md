@@ -47,6 +47,8 @@ flutter pub add kalender
 flutter pub add material_ui
 ```
 
+kalender needs Flutter 3.47 and is built on [`material_ui`](https://pub.dev/packages/material_ui). Import `package:material_ui/material_ui.dart` in your app in place of `package:flutter/material.dart`, or the calendar does not pick up your theme. The [migration guide](MIGRATION.md#v034x--v0350) shows how.
+
 If you plan to use [location/timezones](doc/timezones-and-locales.md#location) support, also add:
 
 ```bash
@@ -138,7 +140,7 @@ Runnable apps are in [`examples/`](examples/README.md). Start with
 
 The detailed guides live in [`doc/`](doc/README.md):
 
-- **[Views](doc/views.md).** The multi-day, month and schedule views, and switching between them.
+- **[Views](doc/views.md).** The multi-day, month and schedule views, and switching between them with an optional fade or zoom.
 - **[Events](doc/events.md).** Custom event data, updates through the controller, multi-day and all-day events, and recurring events.
 - **[Interaction](doc/interaction.md).** Creating, rescheduling, resizing, snapping, locking and zoom.
 - **[Controllers & Callbacks](doc/controllers-and-callbacks.md).** Navigation, view switching, callbacks and a toolbar.

@@ -81,9 +81,10 @@ The builders are `dayHeaderStringBuilder` and `dayHeaderNumberStringBuilder` on
 on `MonthHeaderComponents`, `leadingDateStringBuilder` on `ScheduleComponents`, and
 `multiDayPortalOverlayButtonStringBuilder` on `OverlayBuilders`.
 
-The timeline follows `MaterialLocalizations` when the app installs them, so it
-uses the device's 12-hour or 24-hour setting. Otherwise it follows the calendar's
-`locale`. Fix the format with `timelineStringBuilder`:
+Inside a `MaterialApp` the timeline uses `MaterialLocalizations`, so it follows
+the app's locale rather than `KalenderView.locale`. Without one it follows the
+calendar's `locale`. Both follow the device's 12-hour or 24-hour setting. Fix the
+format with `timelineStringBuilder`:
 
 <!-- snippet: expression -->
 ```dart

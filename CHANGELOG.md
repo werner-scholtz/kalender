@@ -23,6 +23,7 @@ See [MIGRATION.md](MIGRATION.md#v034x--v0350) for what to change.
 - `doc/for-agents.md` lists what an AI coding agent should check before writing code with kalender.
 - The README quick start stores moved events with `onEventChanged`, and the callbacks guide and doc comments say the calendar does not store a change.
 - `doc/timezones-and-locales.md` covers reading an event's time and converting Material types, and `doc/events.md` covers recurring events.
+- `MIGRATION.md` covers the `intl` constraint and the `package:kalender/material.dart` converters, and the guides name the `material_ui` types and `switchAnimation`.
 
 ## 0.34.1
 

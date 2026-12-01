@@ -17,7 +17,7 @@ Kalender is a Flutter calendar package with three views, multi-day (day and week
 | `lib/src/layout_delegates/` | `EventLayoutStrategy` and `MultiDayLayoutStrategy` with their caches |
 | `test/` | Grouped by area. `test/utilities.dart` holds the shared helpers and `test/tool/` tests the scripts |
 | `test_fixes/` | Golden fixtures for the `dart fix` data |
-| `doc/` | The guides, indexed by `doc/README.md`. Each guide is also a dartdoc category page, except `for-agents.md` |
+| `doc/` | The guides, listed in the Documentation section of `README.md`. Each guide is also a dartdoc category page, except `for-agents.md` |
 | `examples/` | Runnable apps, indexed by `examples/README.md`. `example/` is the pub.dev Example tab and only links there |
 | `tool/` | `check.dart`, `test_timezones_linux.dart`, `analyze_doc_snippets.dart`, `license_headers.dart`, `pin_release_links.dart` and `usage_metrics.dart` |
 | `.claude/` | The `reviewer` agent and the `change` skill, see [Change process](#change-process) |
@@ -215,7 +215,7 @@ Results are stored by series name. Renaming a benchmark starts a new series unle
 ## Documentation
 
 - [README.md](README.md): features, quick start and links.
-- [doc/README.md](doc/README.md): the guide index. A new public API rarely needs a new guide section.
+- [doc/README.md](doc/README.md): the entry page of `doc/`, which points to the guide list in `README.md`. A new public API rarely needs a new guide section.
 - [CHANGELOG.md](CHANGELOG.md): what changed, one line per entry.
 - [MIGRATION.md](MIGRATION.md): what to do about it, with before and after code.
 - [ROADMAP.md](ROADMAP.md): why it was decided that way. An item that has an issue links it.
