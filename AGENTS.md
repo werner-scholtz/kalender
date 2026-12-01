@@ -182,11 +182,11 @@ Publishing is triggered by a tag. The first change of a release adds the `## <ve
 git tag -s v<version> -m v<version> && git push origin v<version>
 ```
 
-`publish.yml` refuses a tag that is not on main, does not match `pubspec.yaml` or has no changelog heading. It then analyzes, tests, runs `tool/pin_release_links.dart <tag>` and publishes. The pinning rewrites the links in `README.md`, `example/README.md`, `CHANGELOG.md` and `doc/*.md` to the tag, inside the runner only, so the pub.dev pages link to the documentation they shipped with and the repository keeps its relative links. Preview it locally by running the script with any tag and restore with `git checkout -- README.md example/README.md CHANGELOG.md doc/`.
+`publish.yml` refuses a tag that is not on main or on the matching release branch, does not match `pubspec.yaml` or has no changelog heading. It then analyzes, tests, runs `tool/pin_release_links.dart <tag>` and publishes. The pinning rewrites the links in `README.md`, `example/README.md`, `CHANGELOG.md` and `doc/*.md` to the tag, inside the runner only, so the pub.dev pages link to the documentation they shipped with and the repository keeps its relative links. Preview it locally by running the script with any tag and restore with `git checkout -- README.md example/README.md CHANGELOG.md doc/`.
 
 Once the release is on pub.dev, `site.yml` rebuilds the live demo from it, see [Site and benchmarks](#site-and-benchmarks).
 
-A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an older release starts from its tag when needed: `git branch release/<major>.<minor>.x v<major>.<minor>.0`.
+A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an older release goes on `release/<major>.<minor>.x`, made from its tag with `git branch release/<major>.<minor>.x v<major>.<minor>.0` and pushed. Its fixes are cherry-picked from main, and the release pull request bumps the version, adds the changelog heading and targets the release branch. Tag the merge commit on that branch.
 
 `.pubignore` keeps `AGENTS.md`, `ROADMAP.md`, the tests, examples and tools out of the archive. `flutter pub publish --dry-run` lists what ships.
 
