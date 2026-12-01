@@ -87,7 +87,9 @@ If Flutter promotes a canonical range type ([#97496](https://github.com/flutter/
 
 ### The next breaking window
 
-A breaking change with no release attached waits for the next release that already breaks. None is queued.
+A breaking change with no release attached waits for the next release that already breaks.
+
+- **Remove `firstDayOfWeek` from `MultiDayViewConfiguration.singleDay` and `.custom`.** Both accept it and neither uses it. Only `week` pages by it.
 
 ### Theming, still open
 
