@@ -27,7 +27,12 @@ jobs:
           tag="${GITHUB_REF_NAME#v}"
           release_branch="release/$(echo "$tag" | cut -d. -f1,2).x"
           for branch in main "$release_branch"; do
-            if [ "$branch" != main ] && ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then continue; fi
+            if [ "$branch" != main ]; then
+              status=0
+              git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null || status=$?
+              if [ "$status" = 2 ]; then continue; fi
+              if [ "$status" != 0 ]; then exit "$status"; fi
+            fi
             git fetch --no-tags --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch"
             git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch" && exit 0
           done

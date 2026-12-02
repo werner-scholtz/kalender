@@ -186,7 +186,7 @@ git tag -s v<version> -m v<version> && git push origin v<version>
 
 Once the release is on pub.dev, `site.yml` rebuilds the live demo from it, see [Site and benchmarks](#site-and-benchmarks).
 
-A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an older release goes on `release/<major>.<minor>.x`, made from its tag with `git branch release/<major>.<minor>.x v<major>.<minor>.0` and pushed. Its fixes land on main first, with their changelog entries under the patch's `## <version>` heading, and are cherry-picked onto a branch from it. A release branch made from a tag older than 0.35.0 also needs the `publish.yml` change that accepts a tag on it. The release pull request bumps the version, adds the changelog heading and targets the release branch. Tag the merge commit on that branch.
+A pre-release takes a `-dev.N` suffix, as in `v<version>-dev.1`. A patch for an older release goes on `release/<major>.<minor>.x`, made from its tag with `git branch release/<major>.<minor>.x v<major>.<minor>.0` and pushed. Its fixes land on main first, with their changelog entries under the patch's `## <version>` heading, and are cherry-picked onto a branch made from the release branch. A release branch made from a tag older than 0.35.0 also needs the `publish.yml` change that accepts a tag on it. The release pull request bumps the version and targets the release branch. Tag the merge commit on that branch.
 
 `.pubignore` keeps `AGENTS.md`, `ROADMAP.md`, the tests, examples and tools out of the archive. `flutter pub publish --dry-run` lists what ships.
 
